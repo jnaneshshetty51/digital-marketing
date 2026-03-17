@@ -1,0 +1,183 @@
+.main {
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.hero {
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.heroBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(112, 0, 255, 0.1) 0%, #050505 70%);
+    z-index: -1;
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.filterContainer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.filterBtn {
+    position: relative;
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.filterBtn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.activeFilter {
+    color: white;
+    border-color: var(--primary);
+}
+
+.activeFilterBg {
+    position: absolute;
+    inset: 0;
+    background: rgba(112, 0, 255, 0.2);
+    z-index: -1;
+    border-radius: 30px;
+}
+
+.masonryGrid {
+    column-count: 2;
+    column-gap: 40px;
+}
+
+.projectCard {
+    break-inside: avoid;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    /* Aspect ratio hack for masonry items to vary height if images were different sizes, 
+     but here we force some variety or just let image dictate height if we didn't use fill */
+    height: 400px;
+}
+
+/* Make every 3rd item taller for masonry effect */
+.projectCard:nth-child(3n) {
+    height: 550px;
+}
+
+.imageWrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.projectImage {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard:hover .projectImage {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.projectCard:hover .overlay {
+    opacity: 1;
+}
+
+.projectInfo {
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.projectCard:hover .projectInfo {
+    transform: translateY(0);
+}
+
+.category {
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.projectTitle {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.projectDesc {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .masonryGrid {
+        column-count: 1;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+    }
+
+    .projectInfo {
+        transform: translateY(0);
+    }
+}

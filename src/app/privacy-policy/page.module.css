@@ -1,0 +1,33 @@
+.main {
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.date {
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+}
+
+.content {
+    max-width: 800px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.content h2 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin: 40px 0 20px;
+}
+
+.content p {
+    margin-bottom: 20px;
+}
